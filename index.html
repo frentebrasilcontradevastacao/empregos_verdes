@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Relatório de Transição Justa e Investimentos Sistêmicos (2026-2046)</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap');
+        
+        :root {
+            --bg-neutral: #f9f7f2;
+            --brand-green: #2d5a27;
+            --brand-blue: #2a4d69;
+            --accent-gold: #c5a059;
+            --text-main: #2c2c2c;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-neutral);
+            color: var(--text-main);
+            scroll-behavior: smooth;
+        }
+
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 350px;
+            max-height: 400px;
+        }
+
+        .tab-active {
+            border-bottom: 3px solid var(--brand-green);
+            color: var(--brand-green);
+            font-weight: 700;
+        }
+
+        .state-card {
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .state-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+        }
+
+        .timeline-node {
+            position: relative;
+            padding-left: 2rem;
+            border-left: 2px solid var(--brand-green);
+        }
+
+        .timeline-node::before {
+            content: '';
+            position: absolute;
+            left: -9px;
+            top: 0;
+            width: 16px;
+            height: 16px;
+            border-radius: 50%;
+            background: var(--brand-green);
+        }
+
+        @media (max-width: 768px) {
+            .chart-container { height: 300px; }
+        }
+    </style>
+</head>
+<body class="antialiased">
+
+    <!-- Navigation -->
+    <nav class="sticky top-0 z-50 bg-white/90 backdrop-blur-md border-b border-stone-200 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-16 items-center">
+                <div class="flex-shrink-0 flex items-center">
+                    <span class="text-xl font-bold text-emerald-900 tracking-tight">TRANSICÃO<span class="text-emerald-600">2046</span></span>
+                </div>
+                <div class="hidden md:flex space-x-8">
+                    <a href="#global" class="text-sm font-medium hover:text-emerald-700">Global</a>
+                    <a href="#timeline" class="text-sm font-medium hover:text-emerald-700">Cronograma</a>
+                    <a href="#estacional" class="text-sm font-medium hover:text-emerald-700">Estados</a>
+                    <a href="#investimento" class="text-sm font-medium hover:text-emerald-700">Investimento</a>
+                    <a href="#social" class="text-sm font-medium hover:text-emerald-700">Justiça Social</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <main class="max-w-7xl mx-auto px-4 py-8 sm:px-6 lg:px-8">
+        
+        <!-- Header / Executive Summary -->
+        <header class="mb-16 text-center">
+            <h1 class="text-4xl md:text-5xl font-bold text-stone-900 mb-6 leading-tight">
+                Modelo Metodológico de Transição Justa e Investimentos Sistêmicos
+            </h1>
+            <p class="text-lg text-stone-600 max-w-3xl mx-auto mb-8">
+                Um guia estratégico para os próximos 20 anos de transformação laboral e econômica do Brasil, 
+                integrando geotecnologias, inteligência artificial e inclusão das populações do "Sistema D".
+            </p>
+            <div class="flex flex-wrap justify-center gap-4">
+                <div class="bg-white p-4 rounded-xl shadow-sm border border-stone-100 w-40">
+                    <span class="block text-3xl font-bold text-emerald-700">15M</span>
+                    <span class="text-xs uppercase tracking-wider text-stone-500">Empregos até 2046</span>
+                </div>
+                <div class="bg-white p-4 rounded-xl shadow-sm border border-stone-100 w-40">
+                    <span class="block text-3xl font-bold text-blue-700">26+DF</span>
+                    <span class="text-xs uppercase tracking-wider text-stone-500">Estados Mapeados</span>
+                </div>
+                <div class="bg-white p-4 rounded-xl shadow-sm border border-stone-100 w-40">
+                    <span class="block text-3xl font-bold text-amber-600">56%</span>
+                    <span class="text-xs uppercase tracking-wider text-stone-500">Foco Pop. Negra</span>
+                </div>
+            </div>
+        </header>
+
+        <!-- Section 1: Panorama Global -->
+        <section id="global" class="mb-20 scroll-mt-20">
+            <div class="bg-white rounded-2xl p-8 shadow-sm border border-stone-100">
+                <h2 class="text-2xl font-bold mb-4">Contexto Geopolítico Global</h2>
+                <p class="text-stone-600 mb-8">
+                    Análise comparativa das políticas industriais de transição climática. Enquanto os EUA focam em créditos fiscais e a Europa em regulação, o Brasil deve inspirar-se na "Economia dos Prefeitos" da China para descentralizar a riqueza verde.
+                </p>
+                
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                    <div class="chart-container">
+                        <canvas id="globalPolicyChart"></canvas>
+                    </div>
+                    <div class="space-y-4">
+                        <div class="p-4 bg-stone-50 rounded-lg">
+                            <h4 class="font-bold text-emerald-800">🇺🇸 EUA: Inflation Reduction Act (IRA)</h4>
+                            <p class="text-sm">Foco em subsídios diretos e liderança privada. Risco de desigualdade espacial.</p>
+                        </div>
+                        <div class="p-4 bg-stone-50 rounded-lg">
+                            <h4 class="font-bold text-blue-800">🇪🇺 Europa: Green Deal</h4>
+                            <p class="text-sm">Governança regulatória e taxas de carbono. Foco em Transição Justa.</p>
+                        </div>
+                        <div class="p-4 bg-stone-50 rounded-lg">
+                            <h4 class="font-bold text-red-800">🇨🇳 China: "Economia dos Prefeitos"</h4>
+                            <p class="text-sm">Competição descentralizada por metas verdes. Altas forças produtivas de qualidade.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 2: Cronograma 2046 -->
+        <section id="timeline" class="mb-20 scroll-mt-20">
+            <h2 class="text-3xl font-bold mb-8 text-center">A Jornada da Transição (2026-2046)</h2>
+            <div class="flex overflow-x-auto pb-4 mb-8 space-x-4 no-scrollbar">
+                <button onclick="updateTimeline(0)" class="time-btn px-6 py-2 rounded-full bg-emerald-100 text-emerald-800 font-semibold" data-idx="0">2026-30</button>
+                <button onclick="updateTimeline(1)" class="time-btn px-6 py-2 rounded-full bg-white border border-stone-200 text-stone-600 font-semibold" data-idx="1">2030-34</button>
+                <button onclick="updateTimeline(2)" class="time-btn px-6 py-2 rounded-full bg-white border border-stone-200 text-stone-600 font-semibold" data-idx="2">2034-38</button>
+                <button onclick="updateTimeline(3)" class="time-btn px-6 py-2 rounded-full bg-white border border-stone-200 text-stone-600 font-semibold" data-idx="3">2038-42</button>
+                <button onclick="updateTimeline(4)" class="time-btn px-6 py-2 rounded-full bg-white border border-stone-200 text-stone-600 font-semibold" data-idx="4">2042-46</button>
+            </div>
+
+            <div id="timelineContent" class="bg-white rounded-2xl p-8 shadow-md border-t-4 border-emerald-600">
+                <!-- Content injected via JS -->
+            </div>
+        </section>
+
+        <!-- Section 3: Hubs Estaduais -->
+        <section id="estacional" class="mb-20 scroll-mt-20">
+            <div class="flex justify-between items-end mb-8">
+                <div>
+                    <h2 class="text-3xl font-bold">Estratégias Subnacionais</h2>
+                    <p class="text-stone-600">Vocações produtivas e cadeias prioritárias por estado.</p>
+                </div>
+                <div class="flex space-x-2">
+                    <button onclick="filterState('SP')" class="px-4 py-2 bg-stone-200 rounded-lg text-sm hover:bg-emerald-600 hover:text-white transition">SP</button>
+                    <button onclick="filterState('MG')" class="px-4 py-2 bg-stone-200 rounded-lg text-sm hover:bg-emerald-600 hover:text-white transition">MG</button>
+                    <button onclick="filterState('GO')" class="px-4 py-2 bg-stone-200 rounded-lg text-sm hover:bg-emerald-600 hover:text-white transition">GO</button>
+                    <button onclick="filterState('PE')" class="px-4 py-2 bg-stone-200 rounded-lg text-sm hover:bg-emerald-600 hover:text-white transition">PE</button>
+                    <button onclick="filterState('BA')" class="px-4 py-2 bg-stone-200 rounded-lg text-sm hover:bg-emerald-600 hover:text-white transition">BA</button>
+                </div>
+            </div>
+
+            <div id="stateGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Cards injected via JS -->
+            </div>
+        </section>
+
+        <!-- Section 4: Investimento Sistêmico MIT -->
+        <section id="investimento" class="mb-20 scroll-mt-20">
+            <div class="bg-emerald-900 text-white rounded-3xl p-8 md:p-12 shadow-xl">
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                    <div>
+                        <h2 class="text-3xl font-bold mb-6">Modelo de Investimento Sistêmico</h2>
+                        <p class="text-emerald-100 mb-8">
+                            Inspirado no projeto *Owning Impact* do MIT Sloan. O sucesso não vem de soluções isoladas, mas do equilíbrio entre investimento em **Soluções Diretas** e **Condições Habilitadoras**.
+                        </p>
+                        <div class="space-y-6">
+                            <div class="flex items-start space-x-4">
+                                <div class="w-10 h-10 bg-emerald-700 rounded-full flex items-center justify-center font-bold">1</div>
+                                <div>
+                                    <h4 class="font-bold">Condições Habilitadoras (Enabling)</h4>
+                                    <p class="text-sm text-emerald-200">Educação técnica, infraestrutura compartilhada, reforma regulatória e ciência básica.</p>
+                                </div>
+                            </div>
+                            <div class="flex items-start space-x-4">
+                                <div class="w-10 h-10 bg-emerald-700 rounded-full flex items-center justify-center font-bold">2</div>
+                                <div>
+                                    <h4 class="font-bold">Soluções de Mercado (Direct)</h4>
+                                    <p class="text-sm text-emerald-200">Capitalização de startups verdes, plantas industriais e ativos operacionais.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="bg-white/10 backdrop-blur-sm rounded-2xl p-6 border border-white/20">
+                        <div class="chart-container">
+                            <canvas id="investmentChart"></canvas>
+                        </div>
+                        <p class="text-center text-xs text-emerald-200 mt-4 italic">Projeção de Retorno Sustentável (20 anos)</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 5: Justiça Social e Sistema D -->
+        <section id="social" class="mb-20 scroll-mt-20">
+            <h2 class="text-3xl font-bold mb-12 text-center">Justiça Climática e Formalização do Trabalho</h2>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <div class="bg-white p-8 rounded-2xl shadow-sm border border-stone-100">
+                    <h3 class="text-xl font-bold mb-6 flex items-center">
+                        <span class="mr-2">🛡️</span> Redes de Seguridade Fracionada
+                    </h3>
+                    <p class="text-stone-600 mb-6">
+                        O "Sistema D" (informal) sustenta bilhões. Propomos a **Previdência Verde**, onde microcontribuições digitais são acopladas ao fluxo de renda de catadores e agricultores.
+                    </p>
+                    <ul class="space-y-3">
+                        <li class="flex items-center text-sm text-stone-700">
+                            <span class="w-2 h-2 bg-amber-500 rounded-full mr-2"></span> Registro via celular (IA de voz)
+                        </li>
+                        <li class="flex items-center text-sm text-stone-700">
+                            <span class="w-2 h-2 bg-amber-500 rounded-full mr-2"></span> Seguro climático contra estresse hídrico
+                        </li>
+                        <li class="flex items-center text-sm text-stone-700">
+                            <span class="w-2 h-2 bg-amber-500 rounded-full mr-2"></span> Créditos de carbono fracionados na poupança
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="bg-white p-8 rounded-2xl shadow-sm border border-stone-100">
+                    <h3 class="text-xl font-bold mb-6 flex items-center">
+                        <span class="mr-2">🧬</span> O Paradoxo Humano-IA
+                    </h3>
+                    <p class="text-stone-600 mb-6">
+                        A IA processa dados a custo zero, mas o **tempo humano de validação física** permanece fixo. A demanda desloca-se da análise para a auditoria de integridade.
+                    </p>
+                    <div class="p-4 bg-emerald-50 rounded-xl">
+                        <span class="text-xs font-bold uppercase text-emerald-700">Nova Profissão</span>
+                        <h4 class="font-bold">Auditor de Integridade Ecológica de IA</h4>
+                        <p class="text-xs text-stone-500">Validação empírica de sensores IoT contra vieses de algoritmos ambientais.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="bg-stone-900 text-stone-400 py-12 mt-20">
+        <div class="max-w-7xl mx-auto px-4 text-center">
+            <p class="text-sm mb-4">© 2026 - 2046 Relatório de Transição Justa Brasil</p>
+            <p class="text-xs">Documento estratégico para decisores dos três poderes e sociedade civil.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Data and Content
+        const timelineData = [
+            {
+                period: "2026-2030",
+                title: "Marco I: Consolidação de Habilidades",
+                desc: "Mapeamento de lacunas e infraestrutura básica. Auditorias compulsórias de carbono e expansão de técnicos em agroecologia e instaladores renováveis.",
+                occupations: ["Técnico em Transição de Energia", "Auditor Florestal Básico"],
+                tech: "Sensoriamento remoto e mapeamento de emissões."
+            },
+            {
+                period: "2030-2034",
+                title: "Marco II: IA e Cooperativismo",
+                desc: "Integração de IA no monitoramento ecológico. Consolidação de plataformas cooperativas de reciclagem e logística reversa algorítmica.",
+                occupations: ["Gestor de Economia Circular", "Programador de IA de Recursos"],
+                tech: "Otimização de Redes Inteligentes (Smart Grids)."
+            },
+            {
+                period: "2034-2038",
+                title: "Marco III: Maturação de Ativos Azuis",
+                desc: "Explosão do Capital Azul (energias offshore e biomas marinhos). Implementação de Previdência Verde para o Sistema D.",
+                occupations: ["Engenheiro de Capital Azul", "Restaurador de Solos"],
+                tech: "Biotecnologia aplicada ao cultivo marinho."
+            },
+            {
+                period: "2038-2042",
+                title: "Marco IV: Automação Sistêmica",
+                desc: "Clusters industriais plenamente automatizados. Força de trabalho foca em auditoria algorítmica e governança participativa de bacias.",
+                occupations: ["Auditor de Integridade de IA", "Coordenador de Resiliência"],
+                tech: "IA Generativa Industrial e Redes Descentralizadas."
+            },
+            {
+                period: "2042-2046",
+                title: "Marco V: Estabilização Econômica",
+                desc: "Equilíbrio dinâmico de Emissões Zero. Universalização de redes de seguridade adaptativas e justiça climática planetária.",
+                occupations: ["Engenheiro de Resiliência Planetária", "Mediador de Conflitos Ecológicos"],
+                tech: "Sistemas preditivos planetários de risco extremo."
+            }
+        ];
+
+        const stateData = [
+            { id: 'SP', name: 'São Paulo', focus: 'SAF, Baterias, VEs, Data Centers', instrument: 'Títulos Verdes Municipais', color: 'border-l-red-500' },
+            { id: 'MG', name: 'Minas Gerais', focus: 'Minerais Críticos, Siderurgia Limpa, Café Regenerativo', instrument: 'Royalties para Fundos Soberanos Verdes', color: 'border-l-stone-500' },
+            { id: 'GO', name: 'Goiás', focus: 'Bioenergia, Bioinsumos, Adaptação Hídrica', instrument: 'Financiamento Setorial de Adaptação', color: 'border-l-blue-400' },
+            { id: 'BA', name: 'Bahia', focus: 'Hidrogênio Verde, Cacau Cabruca, Eólica Offshore', instrument: 'Crédito Regional BID e Fundos Estaduais', color: 'border-l-orange-400' },
+            { id: 'PE', name: 'Pernambuco', focus: 'H2V, Capital Azul, Saneamento Resiliente', instrument: 'Plataforma BIP e Captação Internacional', color: 'border-l-blue-600' }
+        ];
+
+        // Initialization
+        window.onload = () => {
+            initCharts();
+            updateTimeline(0);
+            renderStateCards(stateData);
+        };
+
+        function initCharts() {
+            // Global Chart
+            const ctxGlobal = document.getElementById('globalPolicyChart').getContext('2d');
+            new Chart(ctxGlobal, {
+                type: 'bar',
+                data: {
+                    labels: ['EUA', 'União Europeia', 'China', 'Brasil (Projetado)'],
+                    datasets: [{
+                        label: 'Foco em Empregos de Massa (0-10)',
+                        data: [6, 8, 9, 9],
+                        backgroundColor: ['#1e40af', '#1e3a8a', '#991b1b', '#065f46']
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    scales: { y: { beginAtZero: true, max: 10 } }
+                }
+            });
+
+            // Investment Chart
+            const ctxInv = document.getElementById('investmentChart').getContext('2d');
+            new Chart(ctxInv, {
+                type: 'line',
+                data: {
+                    labels: ['2026', '2031', '2036', '2041', '2046'],
+                    datasets: [
+                        {
+                            label: 'Condições Habilitadoras',
+                            data: [10, 30, 60, 85, 100],
+                            borderColor: '#fbbf24',
+                            fill: false,
+                            tension: 0.4
+                        },
+                        {
+                            label: 'Retorno em Empregos',
+                            data: [5, 15, 45, 80, 100],
+                            borderColor: '#10b981',
+                            fill: false,
+                            tension: 0.4
+                        }
+                    ]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: { legend: { labels: { color: 'white' } } },
+                    scales: { 
+                        y: { ticks: { color: 'white' }, grid: { color: 'rgba(255,255,255,0.1)' } },
+                        x: { ticks: { color: 'white' }, grid: { color: 'rgba(255,255,255,0.1)' } }
+                    }
+                }
+            });
+        }
+
+        function updateTimeline(idx) {
+            const content = timelineData[idx];
+            const btns = document.querySelectorAll('.time-btn');
+            btns.forEach(b => {
+                b.classList.remove('bg-emerald-600', 'text-white');
+                b.classList.add('bg-white', 'text-stone-600');
+            });
+            btns[idx].classList.remove('bg-white', 'text-stone-600');
+            btns[idx].classList.add('bg-emerald-600', 'text-white');
+
+            const container = document.getElementById('timelineContent');
+            container.innerHTML = `
+                <div class="flex flex-col md:flex-row justify-between mb-6">
+                    <div>
+                        <span class="text-emerald-600 font-bold text-sm tracking-widest uppercase">${content.period}</span>
+                        <h3 class="text-2xl font-bold text-stone-800">${content.title}</h3>
+                    </div>
+                </div>
+                <p class="text-stone-600 mb-8 leading-relaxed">${content.desc}</p>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                    <div class="p-4 bg-emerald-50 rounded-xl border border-emerald-100">
+                        <h4 class="font-bold text-emerald-800 mb-2">Ocupações Emergentes</h4>
+                        <ul class="text-sm space-y-1">
+                            ${content.occupations.map(occ => `<li class="flex items-center">✓ ${occ}</li>`).join('')}
+                        </ul>
+                    </div>
+                    <div class="p-4 bg-blue-50 rounded-xl border border-blue-100">
+                        <h4 class="font-bold text-blue-800 mb-2">Vetores Tecnológicos</h4>
+                        <p class="text-sm">${content.tech}</p>
+                    </div>
+                </div>
+            `;
+        }
+
+        function renderStateCards(data) {
+            const grid = document.getElementById('stateGrid');
+            grid.innerHTML = data.map(state => `
+                <div class="state-card bg-white p-6 rounded-xl border-l-4 ${state.color} shadow-sm border border-stone-100">
+                    <h3 class="text-lg font-bold text-stone-800 mb-2">${state.name}</h3>
+                    <div class="mb-4">
+                        <span class="text-xs font-bold uppercase text-stone-400 block mb-1">Cadeias Prioritárias</span>
+                        <p class="text-sm text-stone-700">${state.focus}</p>
+                    </div>
+                    <div>
+                        <span class="text-xs font-bold uppercase text-stone-400 block mb-1">Incentivo Proposto</span>
+                        <p class="text-xs text-stone-600 italic">${state.instrument}</p>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function filterState(id) {
+            const filtered = id === 'all' ? stateData : stateData.filter(s => s.id === id);
+            renderStateCards(filtered);
+        }
+    </script>
+</body>
+</html>
